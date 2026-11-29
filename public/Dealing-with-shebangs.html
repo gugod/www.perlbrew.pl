@@ -40,8 +40,8 @@
   <h2>Dealing with shebangs</h2>
   <p>In the POD of perlrun, we can find two possible perl program preambles that tries to use the environment-decided perl installation, one is very cryptic: 
 </p><pre><code>#!/bin/sh
-#! −*−perl−*−
-eval 'exec perl −x −wS $0 ${1+&quot;$@&quot;}'
+#! -*-perl-*-
+eval 'exec perl -x -wS $0 ${1+&quot;$@&quot;}'
     if 0;
 </code></pre><p>The other is extremely simple:
 </p><pre><code>#!/usr/bin/env perl

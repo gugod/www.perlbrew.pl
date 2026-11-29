@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="alternate" type="application/atom+xml" href="https://feeds.feedburner.com/Perlbrew">
+    <title>End‐to‐end (e2e) testing of perlbrew</title>
+<![if gte IE 9]>
+    <link href="//fonts.googleapis.com/css?family=Vollkorn:regular,bold" rel="stylesheet" type="text/css">
+    <link href="/stylesheets/application.css" media="screen, projection" rel="stylesheet" type="text/css">
+<![endif]>
+</head>
+<body>
+    <nav>
+        <div class="inner">
+            <ul>
+                <li><a href="https://perl.org/" title="What makes everything.">Perl</a></li>
+                <li><a href="https://www.cpan.org/" title="Where everthing lives.">CPAN</a></li>
+            </ul>
+        </div>
+    </nav>
+    <header>
+        <div class="inner">
+            <div class="hd">
+                <h1>
+                    <strong>Perlbrew</strong>
+                    <span id="bubble-1"></span>
+                    <span id="bubble-2"></span>
+                    <span id="bubble-3"></span>
+                    <span id="bubble-4"></span>
+                    <span id="bubble-5"></span>
+                    <span id="bubble-6"></span>
+                </h1>
+            </div>
+            <a href="https://github.com/gugod/App-perlbrew/" id="ninja"><span>Fork me on github!!</span></a>    
+        </div>
+    </header>
+    <div id="container" class="inner">
+        <section>
+  <h2>Endâtoâend (e2e) testing of perlbrew</h2>
+  <p>(This page is a work-in-progress.)
+</p><p>This article describe the general idea end-to-end testing is currently implemented in perlbrew project.
+</p><p>Since commit 35ccc48 we introduce <code>test-e2e</code> directory with a bunch of zsh functions and scripts. Those are meant to simulate how users use <code>perlbrew</code>, the command, hence the name &quot;end-to-end&quot; testing.
+</p><p><code>perlbrew</code> command is the only user interface for users to use perlbrew. In the beginning we've been putting out instructions about <code>perlbrew init</code> and loading perlbrew's bashrc in bash / zsh. This is because <code>perlbrew</code> command in shell is actually a shell function (works for both bash and zsh) that wraps the result of invoking <code>perlbrew</code>, the executable. This is the main mechanism of how <code>perlbrew use perl-5.42.0</code> works -- it tweaks your <code>$PATH</code> for current shell.
+</p><p>That has been mostly manually tested, until the introduction of end-to-end testing. Now it is partially automated. With this github workflow:
+</p><p><a href="https://github.com/gugod/App-perlbrew/actions/workflows/e2e.yml">https://github.com/gugod/App-perlbrew/actions/workflows/e2e.yml</a>
+</p><p>The harness of this worflow is zsh, and what it does is to do the <code>perlbrew install ...</code>, <code>perlbrew use ...</code> commands and verify the outcome in some meaningful way.
+</p><p>It is currently a simulation, because perlbrew do provide csh and fish RC and those are not test-able with the zsh-based harness. 
+</p><p>While it is somewhat enough, it'd be much more interesting if we simulate at terminal-level instead, and within terminal, the SHELL can be bash/zsh/csh/fish. We do have tools like <code>expect</code> scripts for such purposes, which seems to to be an interesting area to explore. A recent alternative player would be libghostty. 
+</p>
+        </section>
+    </div>
+    <footer>
+        <p>© 2022 perlbrew is an open source project. The web design and graphics are copyrighted work sponsored by Handlino. Inc</p>
+
+        <p><a href="https://flattr.com/submit/auto?fid=mrdqw0&url=https%3A%2F%2Fperlbrew.pl%2F" target="_blank"><img src="//button.flattr.com/flattr-badge-large.png" alt="Flattr this" title="Flattr this" border="0"></a></p>
+    </footer>
+</body>
+</html>
