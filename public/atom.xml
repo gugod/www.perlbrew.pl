@@ -1,27 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/</id><title xmlns="http://www.w3.org/2005/Atom">perlbrew</title><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl" type="text/html" /><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/End%E2%80%90to%E2%80%90end-(e2e)-testing-of-perlbrew.html?197b5eee1577ba454da139f35605f30e41a139f9</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/End%E2%80%90to%E2%80%90end-(e2e)-testing-of-perlbrew.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Endâtoâend (e2e) testing of perlbrew</title><published xmlns="http://www.w3.org/2005/Atom">2026-11-30T07:46:07+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>(This page is a work-in-progress.)
-</p><p>This article describe the general idea end-to-end testing is currently implemented in perlbrew project.
-</p><p>Since commit 35ccc48 we introduce <code>test-e2e</code> directory with a bunch of zsh functions and scripts. Those are meant to simulate how users use <code>perlbrew</code>, the command, hence the name "end-to-end" testing.
-</p><p><code>perlbrew</code> command is the only user interface for users to use perlbrew. In the beginning we've been putting out instructions about <code>perlbrew init</code> and loading perlbrew's bashrc in bash / zsh. This is because <code>perlbrew</code> command in shell is actually a shell function (works for both bash and zsh) that wraps the result of invoking <code>perlbrew</code>, the executable. This is the main mechanism of how <code>perlbrew use perl-5.42.0</code> works -- it tweaks your <code>$PATH</code> for current shell.
-</p><p>That has been mostly manually tested, until the introduction of end-to-end testing. Now it is partially automated. With this github workflow:
-</p><p><a href="https://github.com/gugod/App-perlbrew/actions/workflows/e2e.yml">https://github.com/gugod/App-perlbrew/actions/workflows/e2e.yml</a>
-</p><p>The harness of this worflow is zsh, and what it does is to do the <code>perlbrew install ...</code>, <code>perlbrew use ...</code> commands and verify the outcome in some meaningful way.
-</p><p>It is currently a simulation, because perlbrew do provide csh and fish RC and those are not test-able with the zsh-based harness. 
-</p><p>While it is somewhat enough, it'd be much more interesting if we simulate at terminal-level instead, and within terminal, the SHELL can be bash/zsh/csh/fish. We do have tools like <code>expect</code> scripts for such purposes, which seems to to be an interesting area to explore. A recent alternative player would be libghostty. 
-</p></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Dealing-with-shebangs.html?e6073553556c1658a18dd7bbd38e46e010664d1d</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Dealing-with-shebangs.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Dealing with shebangs</title><published xmlns="http://www.w3.org/2005/Atom">2026-11-30T07:46:07+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>In the POD of perlrun, we can find two possible perl program preambles that tries to use the environment-decided perl installation, one is very cryptic: 
+<feed xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/</id><title xmlns="http://www.w3.org/2005/Atom">perlbrew</title><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl" type="text/html" /><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.79.html?4a8ebf92019a8165b57eaca9c36254ffd8297f20</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.79.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.79</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>0.79 was released on 2017-06-25T23:40:45+0200 with these notable changes:
+</p><ul><li>deal with perl-5.26 change about @INC in Makefile.PL
+</li><li>"available" command now also shows the URLs
+</li></ul><p>Thanks to our contributer Luca Ferrari, Luís Miranda, and Manuel Streuhofer.
+</p></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.69.html?b403203eeb5725274b084b1c1cec91c857e9eac2</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.69.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.69</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.69 was released on 2014-06-10T23:32:05+0200
+</p><ul><li>fix 'perlbrew env' breakage by just avoiding bad local::lib versions.
+</li></ul><p>No feature changes in this version.
+</p></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.51.html?7ed3ce1bcd566b5b4760fbc5bf03cfcd82dec1d9</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.51.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.51</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.51 was released on 2012-09-29T09:17:14+0200 with the follow fixes
+</p><ul><li>Fix a start-up warning message from bashrc when perlbrew is not active
+</li><li>Fix a breakage on CentOS due to the use of <code>manpath</code> command.
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.98.html?3921d8e00f7d6433851ed57d1a61b6aa8411b4a3</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.98.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.98</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.98 was released on 2023-08-11T22:54:38+0900 with these changes:
+</p><ul><li>Remove the support of cperl from <code>available</code> and <code>install</code> command. Github PR: #777. cperl can still be installed by specifying the tarball, just not by their short names.
+</li><li>new command: make-shim
+</li><li>new command: make-pp.
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.53.html?1a9173f690b00941194f4df62eb5e89985dd648f</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.53.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.53</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.53 was released on 2012-10-14T17:41:17+0200 with the follow changes.
+</p><ul><li>New command: <code>info</code>.
+</li><li>requires CPAN::Perl::Releases 0.76 for 5.14.3 info.
+</li><li>Skip "." in @INC to deal with a <code>list-module</code> issue. GH #245.
+</li><li>Environment variable cleanups and minor bashrc rewrite.
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.97.html?c2bc1bd97980261ad9788a4a38308d17e0e3fcbc</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.97.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.97</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.97 was released on 2023-05-12T22:33:42+0900 with these changes:
+</p><ul><li>Thanks to our contributors: Elvin Aslanov, Graham Knop, Shoichi Kaji, Tomasz Konojacki, brian greenfield
+</li><li>The documentation of <code>clone-module</code> and <code>list-modules</code> are improved.
+</li><li>No longer depends on Pod::Parser. Github PR #760
+</li><li>Bugfix for csh users: Github PR #770
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.83.html?bffefa6798ff557b161e7829484c26ac18c87436</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.83.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.83</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.83 was released on 2018-05-30T08:04:43+0900 with these notable changes:
+</p><ul><li>Thanks to our contributors: Alceu Rodrigues de Freitas Junior, Dan Book, Luca Ferrari, María Inés Parnisari, Mohammad S Anwar, Shoichi Kaji, sylints
+</li><li>my respect to search.cpan.org
+</li><li>MAKE env var can now be used to specify the "make" program.
+</li><li>New command: install-cpm
+</li><li>"install" command now has a "--builddir" option for specifying a work directory
+</li><li>"list" command now takes "--verbose" option.
+</li><li>"clone-modules" command is now better documented.
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.90.html?a73de42de88e09e5d3039a81ba7c4239c8d71e8b</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.90.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.90</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.90 was released on 2021-01-29T09:43:17+0900 with these notable changes:
+</p><ul><li>Thanks to our contributors: Mose Schmiedel, gucchisk
+</li><li>The output of 'available' command is split into sections of different type of distributions. Github issue #646.
+</li><li>Let the output of <code>perlbrew -h</code> be the short usage. Github issue #647
+</li><li>Unbreak env script for fish users. GitHub PR #698 and #708
+</li><li>Prefer https URLs of www.cpan.org
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.56.html?cacdb7936110f89216304d1ffb8c63f3f255a241</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.56.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.56</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.56 was released on 2012-11-11T23:10:30+0100 with an important fix
+</p><ul><li>Fix GH #261, which breaks <code>off</code> and <code>swich-off</code> commands.
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.48.html?8d8fecdeb5846ad76ec43df991e6305dc5b81634</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.48.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.48</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.48 was released on August 24 2012 with these changes
+</p><ul><li>The build log output "build.log" is now named after the installation name for eaiser reference.
+</li><li>Fix the invokation configure command to actually contains -Duserelocatableinc
+</li><li>Experimental: bash/zsh users may put this to shell init instead: eval "$(~/perl5/perlbrew/bin/perlbrew init -)"
+</li><li>A few output message updates
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Dealing-with-shebangs.html?cbe7de4aaabb596aa26e0b7e656929c2993c2fc3</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Dealing-with-shebangs.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Dealing with shebangs</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>In the <code>perlrun</code> POD, we can find two perl program preambles that use whichever perl installation is set by the environment. One is very cryptic:
 </p><pre><code>#!/bin/sh
 #! -*-perl-*-
 eval 'exec perl -x -wS $0 ${1+"$@"}'
     if 0;
 </code></pre><p>The other is extremely simple:
 </p><pre><code>#!/usr/bin/env perl
-</code></pre><p>Basically they are both telling the OS (that understands the shebang) to find the first "perl" executable in the list of $PATH, and <code>exec</code> that program by appending the current file name after the shebang. The first snippets runs <code>/bin/sh</code>, the second runs <code>/usr/bin/env</code>. Neither of them invokes "perl" directly, like this shebang you'll find in most perl programs:
+</code></pre><p>Basically they are both telling the OS (that understands the shebang) to find the first "perl" executable in <code>$PATH</code>, and <code>exec</code> that program by appending the current file name after the shebang. The first snippet runs <code>/bin/sh</code>, the second runs <code>/usr/bin/env</code>. Neither of them invokes "perl" directly, like this shebang you'll find in most perl programs:
 </p><pre><code>#!/usr/bin/perl
-</code></pre><p>This is because most UNIX-like systems (especially Linux) comes with perl installed at <code>/usr/bin/perl</code>. Some UNIX does not have perl by default, but can be easily installed latter on. Just that they might end up being at <code>/usr/local/bin/perl</code>. Usually perl programmers call them "system perl".
-</p><p>A developer might install their own version of perl to anywhere like <code>/opt/perl5.14.2/bin/perl</code> or <code>/opt/local/bin/perl</code> or any other fancy paths. An put the bin path to the beginning of <code>$PATH</code> environment variable so that when they run perl programs as <code>perl foo.pl</code>, it'll invoke their own version of perl, not the system perl. There is no special names for such perl installation, let's call them as "env perl" in the article.
-</p><p>perlbrew rely on this mechanism to be functional properly. Whenever you say <code>perlbrew use 5.14.2</code>, perlbrew locates the path of 5.14.2 perl binary, and modify <code>$PATH</code> to point to there. Running perl programs with env perl requires you type "perl" in the beginning of the command. Relying shebang lines in the code does not.
-</p><p>The shebang schema is like Dokodemo Door, a convention that brings huge convenience to easily specify an compiler + runner of the code. Without this design, scripting/dynamic language authors might just create their own conventions.
-</p><p>However, it also creates problems. A cross-platform perl program might not be set be executable because the shebang line is valid on the author's platform, but not on the users' environment. A perl program authored on Mac can simply put <code>#!/usr/bin/perl</code> in the first line, but once that program gets copied to FreeBSD, perl can only be found at <code>#!/usr/local/bin/perl</code>. The user intend to run the program should modify the code a little bit in order to make it a valid executable. Which really invalids the statement that "perl programs are cross-platform."
+</code></pre><p>This is because most UNIX-like systems (especially Linux) come with perl installed at <code>/usr/bin/perl</code>. Some UNIX systems omit perl by default, and when installed later, it often ends up at <code>/usr/local/bin/perl</code>. Usually perl programmers call them "system perl".
+</p><p>A developer might install their own version of perl anywhere, such as <code>/opt/perl5.14.2/bin/perl</code>, <code>/opt/local/bin/perl</code>, or any other fancy path, and put its bin path at the beginning of the <code>$PATH</code> environment variable so that when they run perl programs as <code>perl foo.pl</code>, it'll invoke their own version of perl, not the system perl. There is no special name for such a perl installation; let's call it "env perl" in this article.
+</p><p>perlbrew relies on this mechanism to work properly. Whenever you run <code>perlbrew use 5.14.2</code>, perlbrew locates the 5.14.2 perl binary and updates <code>$PATH</code> accordingly. Running a script with env perl requires prefixing the command with <code>perl</code>, whereas relying on a shebang line does not.
+</p><p>The shebang scheme is like Dokodemo Door, a convention that brings huge convenience by letting you easily specify a compiler + runner for the code. Without this design, scripting/dynamic language authors might just create their own conventions.
+</p><p>However, it also creates problems. A cross-platform perl program may fail to run directly as an executable if its shebang line works on the author's platform but not in the user's environment. A perl program authored on Mac can simply put <code>#!/usr/bin/perl</code> in the first line, but once that program gets copied to FreeBSD, perl can only be found at <code>#!/usr/local/bin/perl</code>. Users must then edit the file just to make it executable, undermining the claim that "perl programs are cross-platform."
 </p><p>Well, that sounds like picking bones from a egg. Developers will eventually learn that they can either symlink perl around, or have some fancy scripts that properly modify shebang in-place. True. However when a program does not run because of a invalid shebang line, it can be really frustrated for newbies
 </p><p>Sadly, there is really no perfect cross-platform shebang that works for all UNIX-like systems.
 </p><p>However, CPAN distributions built with <code>ExtUtil::MakeMaker</code> solves this issue in a very good way. When perl programs are distributed / installed as a CPAN distribution, its shebang line are rewritten to be the same perl that used to invoke cpan client itself. Or, if you download+extract a CPAN distribution on your own and run <code>perl Makefile.PL</code> to do manual installation, it will be your env perl.
@@ -33,309 +69,88 @@ eval 'exec perl -x -wS $0 ${1+"$@"}'
 </li><li><code>perlbrew use perl-5.6.0</code> will strangle perlbrew executable itself, because perlbrew requires 5.8.8.
 </li></ol><p>Therefore, it is the best to let <code>perlbrew</code> itself fixed to use system perl shebang. You may leave your own program to use the env shebang so that it can be invoked with env perl, which is managed with perlbrew. Optionally, you might want to hard-coded a perlbrew perl shebang in your code for some use cases.
 </p><p>Shebang is cool. It even feels like a cool word to be spoken. But having to manage shebang in programs really sucks. <em>shrug</em>
-</p></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-Notes.html?0b7fdbd0f24334e932eb0683adffc33f83365e23</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-Notes.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Release Notes</title><published xmlns="http://www.w3.org/2005/Atom">2026-11-30T07:46:07+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><ul><li><a href="Release-1.02.html">Release 1.02</a>
-</li><li><a href="Release-1.01.html">Release 1.01</a>
-</li><li><a href="Release-1.00.html">Release 1.00</a>
-</li><li><a href="Release-0.99.html">Release 0.99</a>
-</li><li><a href="Release-0.98.html">Release 0.98</a>
-</li><li><a href="Release-0.97.html">Release 0.97</a>
-</li><li><a href="Release-0.96.html">Release 0.96</a>
-</li><li><a href="Release-0.95.html">Release 0.95</a>
-</li><li><a href="Release-0.94.html">Release 0.94</a>
-</li><li><a href="Release-0.93.html">Release 0.93</a>
-</li><li><a href="Release-0.92.html">Release 0.92</a>
-</li><li><a href="Release-0.91.html">Release 0.91</a>
-</li><li><a href="Release-0.90.html">Release 0.90</a>
-</li><li><a href="Release-0.89.html">Release 0.89</a>
-</li><li><a href="Release-0.88.html">Release 0.88</a>
-</li><li><a href="Release-0.87.html">Release 0.87</a>
-</li><li><a href="Release-0.86.html">Release 0.86</a>
-</li><li><a href="Release-0.85.html">Release 0.85</a>
-</li><li><a href="Release-0.84.html">Release 0.84</a>
-</li><li><a href="Release-0.83.html">Release 0.83</a>
-</li><li><a href="Release-0.82.html">Release 0.82</a>
-</li><li><a href="Release-0.81.html">Release 0.81</a>
-</li><li><a href="Release-0.79.html">Release 0.79</a>
-</li><li><a href="Release-0.78.html">Release 0.78</a>
-</li><li><a href="Release-0.77.html">Release 0.77</a>
-</li><li><a href="Release-0.76.html">Release 0.76</a>
-</li><li><a href="Release-0.75.html">Release 0.75</a>
-</li><li><a href="Release-0.74.html">Release 0.74</a>
-</li><li><a href="Release-0.73.html">Release 0.73</a>
-</li><li><a href="Release-0.72.html">Release 0.72</a>
-</li><li><a href="Release-0.71.html">Release 0.71</a>
-</li><li><a href="Release-0.70.html">Release 0.70</a>
-</li><li><a href="Release-0.69.html">Release 0.69</a>
-</li><li><a href="Release-0.68.html">Release 0.68</a>
-</li><li><a href="Release-0.67.html">Release 0.67</a>
-</li><li><a href="Release-0.66.html">Release 0.66</a>
-</li><li><a href="Release-0.65.html">Release 0.65</a>
-</li><li><a href="Release-0.64.html">Release 0.64</a>
-</li><li><a href="Release-0.63.html">Release 0.63</a>
-</li><li><a href="Release-0.62.html">Release 0.62</a>
-</li><li><a href="Release-0.61.html">Release 0.61</a>
-</li><li><a href="Release-0.59.html">Release 0.59</a>
-</li><li><a href="Release-0.58.html">Release 0.58</a>
-</li><li><a href="Release-0.57.html">Release 0.57</a>
-</li><li><a href="Release-0.56.html">Release 0.56</a>
-</li><li><a href="Release-0.55.html">Release 0.55</a>
-</li><li><a href="Release-0.54.html">Release 0.54</a>
-</li><li><a href="Release-0.53.html">Release 0.53</a>
-</li><li><a href="Release-0.52.html">Release 0.52</a>
-</li><li><a href="Release-0.51.html">Release 0.51</a>
-</li><li><a href="Release-0.50.html">Release 0.50</a>
-</li><li><a href="Release-0.49.html">Release 0.49</a>
-</li><li><a href="Release-0.48.html">Release 0.48</a>
-</li><li><a href="Release-0.47.html">Release 0.47</a>
-</li><li><a href="Release-0.46.html">Release 0.46</a>
-</li><li><a href="Release-0.45.html">Release 0.45</a>
-</li><li><a href="Release-0.44.html">Release 0.44</a>
-</li><li><a href="Release-0.43.html">Release 0.43</a>
-</li><li><a href="Release-0.42.html">Release 0.42</a>
-</li><li><a href="Release-0.41.html">Release 0.41</a>
-</li><li><a href="Release-0.40.html">Release 0.40</a>
-</li><li><a href="Release-0.39.html">Release 0.39</a>
-</li><li><a href="Release-0.38.html">Release 0.38</a>
-</li><li><a href="Release-0.37.html">Release 0.37</a>
-</li><li><a href="Release-0.36.html">Release 0.36</a>
-</li><li><a href="Release-0.35.html">Release 0.35</a>
-</li><li><a href="Release-0.34.html">Release 0.34</a>
-</li><li><a href="Release-0.33.html">Release 0.33</a>
-</li><li><a href="Release-0.32.html">Release 0.32</a>
-</li><li><a href="Release-0.31.html">Release 0.31</a>
-</li><li><a href="Release-0.30.html">Release 0.30</a>
-</li><li><a href="Release-0.29.html">Release 0.29</a>
-</li><li><a href="Release-0.28.html">Release 0.28</a>
-</li><li><a href="Release-0.27.html">Release 0.27</a>
-</li><li><a href="Release-0.26.html">Release 0.26</a>
-</li><li><a href="Release-0.25.html">Release 0.25</a>
-</li><li><a href="Release-0.24.html">Release 0.24</a>
-</li><li><a href="Release-0.23.html">Release 0.23</a>
-</li><li><a href="Release-0.22.html">Release 0.22</a>
-</li><li><a href="Release-0.21.html">Release 0.21</a>
-</li><li><a href="Release-0.20.html">Release 0.20</a>
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-1.03.html?d063e51129a061f577282022bacc9bf096fdf365</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-1.03.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 1.03</title><published xmlns="http://www.w3.org/2005/Atom">2026-11-30T07:46:07+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 1.03 was released at 2026-11-29T15:09:42+0900 with these  changes:
-</p><ul><li>Thanks to our contributors: Matthew Persico, Stevan Little, darrenf-adz
-</li><li>fix: syntax error in the fish integration. PR #854.
-</li><li>No longer depends on ExtUtils::MakeMaker. PR #856.
-</li><li>on macOS, detection of CPU arch depends on <code>uname</code> command instead of /usr/bin/perl. Github Issue #861.
-</li><li>Prevent rm aliases from affecting perlbrew switch. PR #878.
-</li><li>Pin commit id when doing install-{cpm,cpanm,patchperl}. PR #888.
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-1.02.html?7a9ead407208b75b687914b932189c0c53e11292</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-1.02.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 1.02</title><published xmlns="http://www.w3.org/2005/Atom">2025-07-18T21:35:49+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 1.02 was released at 2025-07-18T21:08:37+0900 with these  changes:
+</p></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.70.html?861d29ee0d032a24620f937317fc5f1ba6b8c071</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.70.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.70</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.70 was released on 2014-09-02T20:41:15+0900
+</p><p>It contains these changes.
+</p><ul><li>download the fatpacked perlbrew from an http:// url.
+</li><li>protect fatpacked perlbrew from PERL5LIB, thanks to dagolden++
+</li><li>avoid several warnings, thanks to DabeDotCom++
+</li><li>making perlbrew a bit friendlier to init.d script, thanks to maxhq++ . see also <a href="https://github.com/gugod/App-perlbrew/pull/404">https://github.com/gugod/App-perlbrew/pull/404</a>
+</li><li>make it possible to override PERLBREWURL before invoking installers
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-1.01.html?31ebd026ee955d7361d32120dc6e29fe4db92d73</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-1.01.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 1.01</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 1.01 was released on 2024-11-18T20:46:04+0900 with these changes:
+</p><ul><li>fix: <code>perlbrew install skaji-relocatable-perl-$version</code> on macOS.
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-1.02.html?ef9b4aa461849eb665b23a2342a74adc41aa0113</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-1.02.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 1.02</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 1.02 was released on 2025-07-18T21:08:37+0900 with these changes:
 </p><ul><li>Thanks to our contributors: Andrii Nugged, Marius Feraru
 </li><li><code>uninstall</code> command now has shorter names: <code>rm</code> and <code>delete</code>.
 </li><li><code>patchperl</code> is now an optional dependency.
 </li><li>bashrc now works better with <code>set -u</code> ("use strict" in bash) is in place. PR #850.
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-1.01.html?acd4a2d86b45cfe1b6e12c0fb9bf83a5bab80e1f</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-1.01.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 1.01</title><published xmlns="http://www.w3.org/2005/Atom">2024-11-18T20:52:00+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 1.01 was released at 2024-11-18T20:46:04+0900 with these  changes:
-</p><ul><li>fix: <code>perlbrew install skaji-relocatable-perl-$version</code> on macOS.
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/perlbrew-install-skaji-relocatable-perl.html?7e38a446cd8488f357a708d5912e4f18138487cf</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/perlbrew-install-skaji-relocatable-perl.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew install skaji-relocatable-perl</title><published xmlns="http://www.w3.org/2005/Atom">2024-10-04T11:52:08+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p><a href="https://github.com/skaji/relocatable-perl/">skaji/relocatable-perl</a> is a binary release of perl, provided by <a href="https://metacpan.org/author/SKAJI">Shoichi Kaji</a>, or SKAJI on CPAN, the author of <a href="https://metacpan.org/dist/App-cpm">cpm</a>.
-</p><p>Since <a href="Perlbrew-1.00.html">Perlbrew 1.00</a>, we could conveniently install skaji-relocatable-perl by doing:
-</p><pre><code>perlbrew install skaji-relocatable-perl-5.40.0.0</code></pre><p>When the prefix "skaji-relocatable-perl-" is detected, the installation process would be routed to download the binary build for current OS and arch, instead of building from source code.
-</p><p>Notice that it has a longer version number that p5p perl, because some minor changes it sometimes required for rebuilding the binaries.
-</p><p>The list of exact version numbers can be found on this page:
-</p><p>L<a href="https://github.com/skaji/relocatable-perl/releases">https://github.com/skaji/relocatable-perl/releases</a>
-</p><p>Usually a ".0" suffix would suffice, sometimes there is a ".1" or even ".2" release, but not very often.
-</p><p>The skaji-relocatable-perl releases are build entirely on GitHub infra. It's built with the <code>userelocatableinc</code> option enabled by default, hence the name.
-</p><p>For perlbrew to install any binary releases, the <code>userelocatableinc</code> must be enabled, to basicaly support installation in your <code>$HOME</code> folder -- a folder name that is unique to for each user and cannot be known in advance.
-</p><p><a href="https://github.com/skaji/relocatable-perl/">skaji/relocatable-perl</a> seems to be a very good fit. With <a href="Perlbrew-1.00.html">Perlbrew 1.00</a> we make it possible to install this particular binary release. It is marked as experimental in the release note, with the intention that we may just be collecting problems for this particular change. But that's totally cool too. Problem-solving, that's what we do.
-</p></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Perlbrew-1.00.html?f2c076df16dd7bc63638e54e98cce89702caa287</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Perlbrew-1.00.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew 1.00</title><published xmlns="http://www.w3.org/2005/Atom">2024-10-04T11:13:40+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 1.00 was released on 2024/10/4, a day when I (<a href="https://gugod.org">@gugod</a>) was
-in a personal trip to the city of Hakodate, right before the awesome
-conference of <a href="https://yapcjapan.org/2024hakodate/">YAPC::Hakodate, 2024</a>, in which I gave a short
-presentation titled "perlbrew 3000!" -- it's a brief history of
-perlbrew, when we look back from year 3000.
-</p><p>While I'm generally just inchworming my way forward on various hobby
-projects, it is also sometimes needed to temporarily become a
-futurist, leaping forward in time in great steps, then look
-backward. It's indeed easier that way, as <a href="https://www.youtube.com/watch?v=lXLBTBBil2U">Jensen Huang has described
-how himself not envisioning the future</a>,
-since, well, it's all in the history book now.
-</p><p>Very often, the version number 1.0 means something special, but to put
-in to the history of perlbrew, it is merely a version that comes after
-0.99, and the 91st relesae since version 0.10 -- the very the
-beginning of perlbrew. Thanks to the internet and the participant of
-OSDC.tw -- we could still look backward in time, and found <a href="https://www.youtube.com/watch?v=KTQp5_iS6Zg">the very
-first public announcement of perlbrew 0.10 on youtube.</a>.
-</p><p>With or without any specialtiy in the social status of version
-numbers, whole-number versions does sits in the position of being
-milestones, and generally means something major, with enough maturity,
-or something that might be breaking with past versions. That would be
-enough reasons for me to aggregate my thoughts together and making up
-a much longer release notes for perlbrew 1.00.
-</p><p>Oh yes, it's <code>1.00</code>, not <code>1.0</code>. Not just because two 0s are better
-one, but because conventionally I've been using 2 digits in the 2nd
-part of version numbers, and I intend to keep it as a convention of
-the perlbrew project. So the next major milestone would be <code>2.00</code>, but
-not <code>2.0</code>.
-</p><p>Someone might argue about why having such subtle differences since,
-<code>1.00</code> vs <code>1.0</code>, they don't meaning different things: it's the same
-point in the multi-dimensional plane of version numbers and they are
-both parsed as the same version object by most of
-version-number-parsing libraries (I hope.)
-</p><p>Suffice to say, that it's the job the author, to give arbitrary
-meanings to the version numbers of their software, and if you ask me,
-I'd say it's non-sense to use even numbers to mean stability and odd
-numbers to meaning instability. Prime numbers should be used to mean
-something stable, since they are not breakable. I may eventually
-engage with that rule.
-</p><p>Anyhow, perlbrew 1.00 is out and we are now on the path to perlbrew
-3000. I wholeheartly thank to the 148 contributors who've spent their
-valuable time and provides commits for the perlbrew project.
-</p><p>To get to perlbrew 3000, I extrapolate that, we will probably require
-about 1000 more contributors. Developers, you know what to do.
-</p><p>But for now, happy perlbrew-ing. 🍺
-</p><p>Written before YAPC::Hakodate.
-2024/10/4, <a href="https://gugod.org">@gugod</a>.
-</p></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-1.00.html?ab179fff4919c55b0c3b28aa95b25dd3c8c0fdbe</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-1.00.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 1.00</title><published xmlns="http://www.w3.org/2005/Atom">2024-10-04T11:03:40+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 1.00 was released at 2024-10-04T10:48:40+0900 with these  changes:
-</p><ul><li>Experimental: <code>perlbrew install</code> now accept names like skaji-relocatable-perl-$version.
-</li></ul><p>See also: <a href="Perlbrew-1.00.html">Perlbrew 1.00</a>
-</p></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.99.html?fcfbfb5be9967252d97458d6ab7acbc961f61b54</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.99.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.99</title><published xmlns="http://www.w3.org/2005/Atom">2024-09-07T16:37:45+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.99 was released at 2024-09-07T16:30:28+0900 with these  changes:
-</p><ul><li>Thanks to our contributors: Graham Knop, Joelle Maslak, Luke Closs, jonasbn
-</li><li>bashrc executes properly in bash shells with +h option set
-</li><li>Allow specification of non-standard Perl location
-</li><li>make-pp now requires the input to be specified with <code>-i</code> or <code>--input</code>.
-</li><li>Tests are ported to Test2. Big thanks to Luke Closs.
-</li><li>Command make-pp now expects the input to be the path of an existing executable perl program, and would not be searching through $PATH.
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Install-a-sitecustomize.pl-file-with-perlbrew.html?cf34bcbc9553fb22f7cec71da6b5a4c59fdeea63</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Install-a-sitecustomize.pl-file-with-perlbrew.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Install a sitecustomize.pl file with perlbrew</title><published xmlns="http://www.w3.org/2005/Atom">2024-02-08T06:56:33+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>by <a href="https://github.com/xdg">@xdg</a>
-</p><p>When perl is compiled with <code>-Dusesitecustomize</code> it will look for a file in the <code>$Config{sitelib}</code> directory called <code>sitecustomize.pl</code> and execute it extremely early in the life of the interpreter.  (See <a href="http://perldoc.perl.org/perlrun.html">perldoc perlrun</a> and the <code>-f</code> switch for an explanation.)
-</p><p>Perlbrew 0.37 adds the <code>--sitecustomize</code> installation option to specify a Perl file to be installed as <code>sitecustomize.pl</code>. (Perlbrew will also set <code>-Dusesitecustomize</code> automatically.)
-</p><pre><code>$ perlbrew install perl-5.14.2 --sitecustomize /path/to/customize.pl
-</code></pre><p>This is extremely useful for doing dynamic manipulation of the environment or perl globals.  In particular, it can be used to modify @INC in a more customized way than can be achieved with <code>PERL5LIB</code>.
-</p><p>Consider this usage example: A user wants to be able to install a command line perl application like App::Ack and have it be available regardless of which perl is active with Perlbrew.  Further, the user would like to keep its dependencies isolated so that the Perlbrew-installed perl stays 'pure'.
-</p><p>A good way to install an isolated application is to use <code>local::lib</code> with Perlbrew:
-</p><pre><code>$ perlbrew lib create ack
-$ perlbrew use perl-5.14.2@ack
-$ cpanm App::Ack
-</code></pre><p>This installs the 'ack' program to the <code>bin</code> directory of the configured local library directory.  If the user switches to another Perl or another local library directory, <code>ack</code> won't be available.  The user can't run <code>ack</code> directly out of the local library <code>bin</code> directory because <code>PERL5LIB</code> won't be set correctly to find its dependencies.
-</p><p>There are many ways to solve this problem.  One approach is to use a <code>sitecustomize.pl</code> file.  The following <code>sitecustomize.pl</code> file checks to see if the executing script appears to be installed in a
-local library that follows the <code>INSTALL_BASE</code> convention.  If so, it <strong>automatically</strong> adds the proper library path to <code>@INC</code>:
-</p><pre><code>use strict;
-use Config;
-use Cwd ();
-my %seen;
-my @bindirs =
-  grep { defined &amp;&amp; !$seen{$_}++ } 
-  map { $Config{"install". $_} }
-  map { ("${_}bin", "${_}script") } "", "site", "vendor";
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.84.html?7ff85cdf810d14847a0f3225ee4c61d3102e00e9</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.84.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.84</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.84 was released on 2018-06-24T08:26:14+0900 with these notable changes:
+</p><ul><li>Thanks to our contributors: Joelle Maslak
+</li><li>Unbreak 'available' command after some updates from cpan.org web site.
+</li><li>Unbreak the installation -- which missed "perlbrew" command due to a mistake when using mbtiny.
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/CommandAlias.html?6f15e0734b26d7a6c866f0481378d2e0578f7b3b</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/CommandAlias.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">CommandAlias</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><h2>Description
+</h2><p>Since 0.21, the <code>current</code> symlink has been removed in favor of bash-based multi-user support. However, this change makes non-interactive use of perlbrew inconvenient, since users must hardcode a versioned path in shebang lines and update it whenever switching perl versions.
+</p><p>The <code>alias</code> command was introduced to solve this problem in a general way. With it, <code>current</code> is no longer a special symlink—it is just any alias name chosen by the user.
+</p><h2>Usage
+</h2><pre><code>perlbrew alias [-f] &lt;action> &lt;name> [&lt;alias>]
+</code></pre><p>Action is one of: create, delete, rename
+</p><p>Use the <code>-f</code> flag to force the action.
+</p><p><code>&lt;name></code> should be an existing installation name, and <code>&lt;alias></code> is the alternative name to assign.
+</p><h2>Synopsis
+</h2><p>    # essentially ln -s perl-5.14.0 current.
+    #     should fail if 'perl-5.14.0' does not exist.
+    #     should fail if 'current' already exists.
+    perlbrew alias create perl-5.14.0 current
+</p><pre><code># delete the alias
+perlbrew alias delete current
 
-my $script = Cwd::realpath($0);
+# renaming
+#     should fail if `current` does not exist.
+#     should fail if `main` already exists.
+perlbrew alias rename current main
 
-if ( ! grep { /\Q$script\E/ } @bindirs ) {
-  my @path = split "/", $script;
-  if ( @path > 2 ) { # at least /bin/foo
-    pop @path; # get rid of script filename
-    my $installbase = join("/", @path[0 .. $#path-1], 'lib', 'perl5');
-    if ( $path[-1] eq 'bin' &amp;&amp; -d $installbase ) {
-      require lib;
-      lib->import($installbase);
-    }
-  }
-}
-</code></pre><p>That lets the user switch Perlbrew perls but still run the original <code>ack</code> program via an alias.
-</p><pre><code>$ alias ack=`which ack`
-$ perlbrew use perl-5.10.2
-$ ack PATTERN
-</code></pre><p>The <code>ack</code> that is run via the alias has a shebang line (<code>#!...</code>) that invoke the original perl, which will run <code>sitecustomize.pl</code>, which will fix up <code>@INC</code> and then <code>ack</code> will run successfully, finding its dependencies in <code>@INC</code>.
-</p></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.98.html?965d801e174bd3416d63af78b45f210705d41101</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.98.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.98</title><published xmlns="http://www.w3.org/2005/Atom">2023-08-11T23:29:17+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.98 was released at 2023-08-11T22:54:38+0900 with these  changes:
-</p><ul><li>Remove the support of cperl from <code>available</code> and <code>install</code> command. Github PR: #777. cperl can still be installed by specifying the tarball, just not by their short names.
-</li><li>new command: make-shim
-</li><li>new command: make-pp.
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.97.html?47cef6364ee955d4832a403cd5d0ee90ce303ab1</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.97.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.97</title><published xmlns="http://www.w3.org/2005/Atom">2023-05-12T23:47:16+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.97 was released at 2023-05-12T22:33:42+0900 with these  changes:
-</p><ul><li>Thanks to our contributors: Elvin Aslanov, Graham Knop, Shoichi Kaji, Tomasz Konojacki, brian greenfield
-</li><li>The documentation of <code>clone-module</code> and <code>list-modules</code> are improved.
-</li><li>No longer depends on Pod::Parser. Github PR #760
-</li><li>Bugfix for csh users: Github PR #770
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.96.html?77b016ff24f4757a27b6dd0ded01d927cbceb21b</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.96.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.96</title><published xmlns="http://www.w3.org/2005/Atom">2022-08-01T09:14:07+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.96 was released at 2022-07-31T15:42:39+0900 with these changes:
-</p><ul><li>Thanks to our contributors: Rolf Stöckli
-</li><li><code>install-cpm</code> is now properly documented. Thanks to Tekki.
-</li><li>Let <code>install</code> hint for <code>init</code> when PERLBREW_ROOT does not exist. .RT #57669.
-</li><li>Reveal the actual error code of curl/wget etc. Github issue #748.
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.95.html?bd639c4992008ac63d93b6509549886ef7cbce5c</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.95.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.95</title><published xmlns="http://www.w3.org/2005/Atom">2022-05-16T00:08:58+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.95 was released at 2022-05-15T22:59:11+0800 with these  changes:
+# -f for force override
+#    should still fail if the alias refers to a non-alias installation.
+#    should still fail if &lt;name> does not exist (`perl-5.14.0` and `current` in the following cases)
+perlbrew alias -f create perl-5.14.0 current
+perlbrew alias -f rename current main
+</code></pre></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.77.html?60088a5064216238c9549beedf6dd4a4ba455a5c</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.77.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.77</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>0.77 was released on 2016-11-12T06:42:45+0100 with the following changes,
+thanks to our contributors: Dennis Kaarsemaker, Roel Harbers.
+</p><ul><li>The "uninstall" command now requires confirmation.
+</li><li>Fix bug with csh when PATH entries contain spaces
+</li><li>Accommodate git commit abbrivation changes on perl5.git.perl.org. See GH #524 <a href="https://github.com/gugod/App-perlbrew/pull/524">https://github.com/gugod/App-perlbrew/pull/524</a>
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.61.html?33e61070f15b195507c2e9820ff4e6131f27103f</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.61.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.61</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.61 was released on 2013-03-19T19:55:47+0100
+</p><p>This is a major fix for the errornous 0.60 release.
+</p><ul><li>Fix bashrc on various OS/shell. See GH #302
+</li></ul><p>Changes in 0.60:
+</p><ul><li>Exit status handling in bash function. See ed29288ab50a15d7df86d69cfcbddf108674eb07 for more details.
+</li><li>Fix compatibility with recent local::lib version.
+</li><li>Delay the loading of server modules.
+</li><li>Fix warnings when runing <code>perlbrew off</code>
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.72.html?ba4e78b737b820f5fb9c5686ad8d0e045476985f</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.72.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.72</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.72 was released on 2014-10-27T21:38:19+0100
+with these bug fixes:
+</p><ul><li>Fix 0.71 breakage on MacOSX when the shell is bash or zsh
+</li><li>Fix spelling mistake. by @gregoa++
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.95.html?0cc502fe26049f439cfc041c3e2fb210eeb4f2bc</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.95.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.95</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.95 was released on 2022-05-15T22:59:11+0800 with these changes:
 </p><ul><li>Thanks to our contributors: Leon Timmermans
 </li><li>Now we use metacpan api for fetching perl versions and for downloading. Github PR #743
 </li><li><code>--verbose</code> flag now also enable verbosity of underlying curl/wget commands. Github PR #740.
 </li><li>Avoid perl test errors when NO_COLOR is set. Github PR #738
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/The-Discussion-forum-of-perlbrew-project.html?61e416f132705ec11c566899732136589d322b4e</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/The-Discussion-forum-of-perlbrew-project.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">The Discussion forum of perlbrew project</title><published xmlns="http://www.w3.org/2005/Atom">2021-12-05T19:58:23+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>There has never being a online forum / discussion channel for general questions for perlbrew projects and therefoe such needs are dispatched to... everywhere.
-</p><p>From time to time, people also use GitHub issue as the channel for Q and A... because it seems feasible. I also don't mind having general discussions via that interface becaues... well, I'm not really the everything-has-to-be-tidy-up kind of guy.
-</p><p>That said.. a while ago I've discovered the "Discussions" feature is added to GitHub and enabled it for the repo "gugod/App-perlbrew":
-</p><p>Here: <a href="https://github.com/gugod/App-perlbrew/discussions">https://github.com/gugod/App-perlbrew/discussions</a>
-</p><p>So... now there is only more place for general questions to go. Interface-wise it seems to be identila to GitHub issues. Since it is essentially free (it does not cost me extra mony to enable such feature) I'll just leave it on.
-</p><p>Feel free to just drop by and share how perlbrew is useful  o you (or how it isn't -- that's cool too.)
-</p></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.94.html?cfe3cbcbe7a11ffec31fc56698c7693942dc1d72</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.94.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.94</title><published xmlns="http://www.w3.org/2005/Atom">2021-12-05T08:56:34+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.94 was released at 2021-12-05T08:39:16+0900 with these  changes:
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.81.html?bbb1c5c238bb9da3643f36c36d5aefec08a3da57</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.81.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.81</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.81 was released on 2017-12-09T15:12:04+0900 with these notable changes:
+</p><ul><li>Thanks to our contributors: Luca Ferrari, Zac Bentley, perlancar, Nicolas R, gregor herrmann, Paul Cochrane
+</li><li>New command: clone-modules
+</li><li>Recognize tarball in .tar.xz extension
+</li><li>The output of "availables" is now sorted by versions
+</li><li>Unbreak the integration with cperl releases
+</li><li>Make <code>perlbrew install</code> runs correctly on AIX
+</li><li>support the current perl blead (5.28)
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.68.html?5739547ad1c3ad5720642e9ac8d6609fa07a8aec</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.68.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.68</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.68 was released on 2014-06-07T15:08:00+0200
+</p><ul><li>disable SSL cert checks. GH #385.
+</li><li>"perlbrew download stable" works as on expects. GH #383
+</li><li>Many fish shell fixes. GH #376 #378 #379
+</li><li>make 5.21 installable. GH #396
+</li><li>various documentation fixes.
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.57.html?bdf32ca72b55e4abed49c95138b4b0b9d86c11cb</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.57.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.57</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.57 was released on 2012-11-13T19:57:03+0100 with an important fix
+</p><ul><li>Fix an infinite re-exec loop
+</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.94.html?70f59d73806a4115fe874b56f8cda8720e993999</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.94.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.94</title><published xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.94 was released on 2021-12-05T08:39:16+0900 with these changes:
 </p><ul><li>Let <code>self-upgrade</code> print version numbers when doing upgrades. Github issue #678.
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.93.html?868d199c24fd4214768d7071a8e01fcffa66e145</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.93.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.93</title><published xmlns="http://www.w3.org/2005/Atom">2021-11-22T23:52:02+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.93 was released at 2021-11-22T23:09:25+0900 with these  changes:
-</p><ul><li>Let <code>clone-modules</code> takes just one arguments and mean 'cloning modules from that perl'.
-</li><li>Let <code>list-modules</code> and <code>clone-modules</code> map certain output to their representative module name. Github issue #722
-</li><li><code>exec</code> command now takes aliases explicitly specified in <code>--with</code> args and run commands with those aliases -- even if that would run the same thing twice. Github issue #725
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Installation.html?5d2478b2a08da3116ab0ae3d4152fd730248f9d5</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Installation.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Installation</title><published xmlns="http://www.w3.org/2005/Atom">2021-06-19T16:28:18+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>Copy &amp; Paste this line into your terminal:
-</p><pre><code>\curl -L https://install.perlbrew.pl | bash
-</code></pre><p>Or, if your system does not have curl but something else:
-</p><pre><code># Linux
-\wget -O - https://install.perlbrew.pl | bash
-
-# FreeBSD
-\fetch -o- https://install.perlbrew.pl | sh
-</code></pre><p>If you prefer to install with cpan, there are two steps:
-</p><pre><code>sudo cpan App::perlbrew
-perlbrew init
-</code></pre><p>If it is installed with cpan, the perlbrew executable should be installed as
-<code>/usr/bin/perlbrew</code> or <code>/usr/local/bin/perlbrew</code>. For all users who want to use
-perlbrew, a prior <code>perlbrew init</code> needs to be executed.
-</p><p>The default perlbrew root directory is <code>~/perl5/perlbrew</code>, which can be changed
-by setting <code>PERLBREW_ROOT</code> environment variable before the installation and
-initialization. For more advanced installation process, please read <a href="http://metacpan.org/module/App::perlbrew">the
-perlbrew document</a>.
-</p><h3>Install, other ways
-</h3><p>If you use <a href="https://metacpan.org/pod/Sparrow">Sparrow</a> there is sparrow plugin named <a href="https://github.com/melezhik/perlbrew">perlbrew</a> to install perlbrew. It's poorly tested but proved to be working for Ubuntu/Debian platforms.
-</p><p>If you are using Windows, please take a look at <a href="https://github.com/stevieb9/berrybrew">Berrybrew</a>
-</p></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.92.html?552632d99a2fc7e7bef6b89f79e787df2f4cc551</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.92.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.92</title><published xmlns="http://www.w3.org/2005/Atom">2021-04-15T23:59:40+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.92 was released at 2021-04-15T23:53:55+0900 with these  changes:
-</p><ul><li>Thanks to our contributors: chee
-</li><li>Fix a message mentioning fish config. GitHub PR #712
-</li><li>Fetch cperl releases from <a href="https://github.com/perl11/cperl/releases">https://github.com/perl11/cperl/releases</a> instead
-</li><li>Let <code>clone-modules</code> command accept <code>--notest</code> and skip running module tests
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.91.html?964be9f1be7c365c0f06c7aef1da9fdb76735178</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.91.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.91</title><published xmlns="http://www.w3.org/2005/Atom">2021-01-31T17:28:51+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.91 was released at 2021-01-31T17:10:27+0900 with these  changes:
-</p><ul><li>Fix META info included in 0.90. No other feature changes.
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Release-0.90.html?3291ca5b7d3c2061540315f4f29f8761c0d4b402</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Release-0.90.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Perlbrew Release 0.90</title><published xmlns="http://www.w3.org/2005/Atom">2021-01-29T09:53:50+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>perlbrew 0.90 was released at 2021-01-29T09:43:17+0900 with these notable changes:
-</p><ul><li>Thanks to our contributors: Mose Schmiedel, gucchisk
-</li><li>The output of 'available' command is split into sections of different type of distributions. Github issue #646.
-</li><li>Let the output of <code>perlbrew -h</code> be the short usage. Github issue #647
-</li><li>Unbreak env script for fish users. GitHub PR #698 and #708
-</li><li>Prefer https URLs of www.cpan.org
-</li></ul></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Deploying-Perl-bindings-from-tools-installed-with-Homebrew-on-OS-X.html?579036a659d3b285b7fcd0cdae147e3fc204af23</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Deploying-Perl-bindings-from-tools-installed-with-Homebrew-on-OS-X.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">Deploying Perl bindings from tools installed with Homebrew on OS X</title><published xmlns="http://www.w3.org/2005/Atom">2020-10-29T09:03:19+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>by  Lieven Hollevoet <a href="https://github.com/hollie">@hollie</a>
-</p><p>I have been using Perlbrew happily on OS X to install custom/recent Perl versions. Sometimes I need a more or less exotic Perl binding that I could easily install using Homebrew. Recent updates to Homebrew made that process a bit less automatic.
-</p><p>Below I describe how to install the perl-shared binding for RRDTool on a recent OS X with a recent version of Homebrew.
-</p><h2>Why is it not working automatically
-</h2><p>There are two issues with the combination of Perlbrew and Homebrew:
- <em> Homebrew assumes you're using the system Perl and does not automatically detect your locally-installed Perl.
- </em> Latest versions of Homebrew work in a sandbox environment. This means that the build chain has no write permissions to the folder that contains the Perlbrew site modules.
-</p><h3>Detect locally-installed Perl version
-</h3><p>This can be forced by passing to <code>brew</code> the option <code>--env=std</code>. For more information and the discussion about this please see the last posts in this <a href="https://github.com/Homebrew/legacy-homebrew/issues/12090">support ticket</a>.
-</p><h3>Work around the sandbox
-</h3><p>When you're install a packet with brew, the sandbox seems to prohibit writes to other folders than the target folder for the brew process. This means that if a packet creates a Perl module, this module cannot be written to the Perl site module folder. To work around that: 
- <em> enable the option to not delete the build folder
- </em> navigate to the build folder yourself and install the perl module.
-</p><h2>Practical example for RRDtool
-</h2><p><code>brew install --env=std --build-from-source --keep-tmp rrdtool</code>
-</p><p>Then navigate to the temp folder where the build results are retained. The full path is listed in the output of the previous command.
-</p><p>Go into the subfolder <code>bindings/perl-shared</code> and do <code>make install</code> there. You'll see the RRDs.pm nicely be deployed into your favorite Perl version module folder.
-</p><h2>References
-</h2><p>I've <a href="http://discourse.brew.sh/t/installing-rrdtool-perl-module-on-local-perl-no-write-permission-to-local-folder/610">discussed</a> this with a developer from Homebrew. 
-</p></div></content></entry><entry xmlns="http://www.w3.org/2005/Atom"><id xmlns="http://www.w3.org/2005/Atom">https://perlbrew.pl/Reinstall-All-Modules-On-New-Perl.html?520c4bb30f1f9056794e9ce14762932f14b5604b</id><link xmlns="http://www.w3.org/2005/Atom" rel="alternate" href="https://perlbrew.pl/Reinstall-All-Modules-On-New-Perl.html" type="text/html" /><title xmlns="http://www.w3.org/2005/Atom">How To Reinstall All Modules On New Perl</title><published xmlns="http://www.w3.org/2005/Atom">2020-10-23T10:16:29+09:00</published><author xmlns="http://www.w3.org/2005/Atom"><name xmlns="http://www.w3.org/2005/Atom">gugod</name></author><content xmlns="http://www.w3.org/2005/Atom" type="xhtml" xml:base="https://perlbrew.pl"><div xmlns="http://www.w3.org/1999/xhtml"><p>Sometimes when you install a new perl version, you want to put all the modules you were using on a previous version onto your new perl install.
-</p><p>You can easily get the list of modules in the current perl installation with <code>list-modules</code> command:
-</p><pre><code>perlbrew use perl-5.8.8@foo-project
-perlbrew list-modules
-</code></pre><p>That simply prints out module names that you can use latter.
-</p><p>Since <code>perlbrew 0.81</code>, it is possible to use the <code>clone-modules</code> command to reinstall all the modules from a Perl instance to another.
-</p><p>For instance:
-</p><pre><code>perlbrew clone-modules 5.26.1 5.27.7
-</code></pre><p>will <em>clone</em> all modules from instance <code>5.26.1</code> to instance <code>5.27.7</code>.
-</p><p>For <code>perlbrew</code> version prior to <em>0.81</em> or in case the <code>clone-modules</code>
-does not what you need, the following one liner can pipe all modules from one
-instance of Perl to another one asking <code>cpanm</code> to install each one on the latter:
-</p><pre><code>perlbrew list-modules | perlbrew exec --with perl-5.16.2@foo-project cpanm
-</code></pre><p>The <code>exec</code> command is particularly helpful to run any program as if it is in the
-environment of the specified perl installations. 
-</p><p>Get more details running the <code>help</code> command:
-</p><pre><code>perlbrew help list-modules
-perlbrew help exec
-perlbrew help clone-modules
-</code></pre></div></content></entry><updated xmlns="http://www.w3.org/2005/Atom">2026-11-30T07:46:07+09:00</updated></feed>
+</li></ul></div></content></entry><updated xmlns="http://www.w3.org/2005/Atom">2026-12-31T11:50:20+09:00</updated></feed>

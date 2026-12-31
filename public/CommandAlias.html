@@ -39,13 +39,13 @@
         <section>
   <h2>CommandAlias</h2>
   <h2>Description
-</h2><p>Since 0.21, the <code>current</code> symlink is ditched in favor of bash-based multi-user support. However, the change discourage non-interactive uses of perlbrew because people will have to put the versioned path in shebang, which makes it troublesome when it is time to switch to different perl for those program.
-</p><p>An 'alias' command is introduced to generalize the need. <code>current</code> symlink is no longer a special one, but just a name specified by users.
+</h2><p>Since 0.21, the <code>current</code> symlink has been removed in favor of bash-based multi-user support. However, this change makes non-interactive use of perlbrew inconvenient, since users must hardcode a versioned path in shebang lines and update it whenever switching perl versions.
+</p><p>The <code>alias</code> command was introduced to solve this problem in a general way. With it, <code>current</code> is no longer a special symlink—it is just any alias name chosen by the user.
 </p><h2>Usage
 </h2><pre><code>perlbrew alias [-f] &lt;action&gt; &lt;name&gt; [&lt;alias&gt;]
 </code></pre><p>Action is one of: create, delete, rename
-</p><p><code>-f</code> flag is used to forcibly perform the action.
-</p><p><code>&lt;name&gt;</code> should be one of the installation names, <code>&lt;alias&gt;</code> is the given alternative name.
+</p><p>Use the <code>-f</code> flag to force the action.
+</p><p><code>&lt;name&gt;</code> should be an existing installation name, and <code>&lt;alias&gt;</code> is the alternative name to assign.
 </p><h2>Synopsis
 </h2><p>    # essentially ln -s perl-5.14.0 current.
     #     should fail if 'perl-5.14.0' does not exist.
@@ -61,7 +61,7 @@ perlbrew alias rename current main
 
 # -f for force override
 #    should still fail if the alias refers to a non-alias installation.
-#    should still fail if the name does not exists (`perl-5.14.0` and `current` in the following cases)
+#    should still fail if &lt;name&gt; does not exist (`perl-5.14.0` and `current` in the following cases)
 perlbrew alias -f create perl-5.14.0 current
 perlbrew alias -f rename current main
 </code></pre>
